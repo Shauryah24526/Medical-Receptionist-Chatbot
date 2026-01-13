@@ -178,4 +178,4 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-**Made by a sophomore CS student learning full-stack development**
+**Made with ❤️ by group of 6**
