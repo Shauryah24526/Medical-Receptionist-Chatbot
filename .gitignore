@@ -42,3 +42,11 @@ Thumbs.db
 
 # Test files
 playground-*.mongodb.js
+
+# Data files (contain sensitive user information)
+appointments.json
+backup*.json
+*.json.backup
+
+# Generated/Runtime files
+chatbot-frontend/static/audio/

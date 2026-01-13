@@ -7,7 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const micButton = document.getElementById('mic-button'); // Get mic button
     const ttsToggleButton = document.getElementById('tts-toggle-button'); // Get TTS toggle button
 
-    const apiUrl = 'http://127.0.0.1:5000/chat';
+    // Use dynamic API URL based on current origin
+    const apiUrl = window.location.origin + '/chat';
     let currentLangCode = langSelect.value;
     let isTtsEnabled = true; // TTS is ON by default
 
@@ -196,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function playAudio(audioUrl) {
         if (audioUrl && isTtsEnabled) { // Only play if TTS is enabled
-            const fullAudioUrl = `http://127.0.0.1:5000${audioUrl}`;
+            const fullAudioUrl = `${window.location.origin}${audioUrl}`;
             console.log("Playing audio:", fullAudioUrl);
             const audio = new Audio(fullAudioUrl);
             audio.play().catch(e => console.error("Error playing audio:", e));

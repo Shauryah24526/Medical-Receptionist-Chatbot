@@ -1,153 +1,181 @@
-# 🏥 Medical Reception Chatbot
+# Medical Reception Chatbot
 
-A multilingual AI-powered chatbot for managing appointments at IIIT Delhi's reception. Built as a full-stack application with voice support, real-time translation, and encrypted data storage.
+A web-based chatbot application for managing medical appointments at IIIT Delhi's reception. Built as a learning project to explore full-stack development, multilingual support, and secure data handling.
 
-## ✨ Features
+## Features
 
-- **Appointment Management** - Book, cancel, and reschedule appointments with validation
-- **Multilingual Support** - Supports 5 languages (English, Hindi, French, Spanish, German)
-- **Voice Input/Output** - Speech recognition for input and Text-to-Speech for responses
-- **Role-Based Access** - Separate permissions for Admin and Receptionist
-- **Data Security** - Fernet encryption for sensitive appointment data
-- **PDF Reports** - Generate and export appointment reports
-- **Dual Interface** - Both CLI and web-based interfaces available
+- **Appointment Management** - Book, cancel, and search appointments
+- **Multilingual Support** - Works in 5 languages (English, Hindi, French, Spanish, German)
+- **Voice Interaction** - Speech recognition and text-to-speech output
+- **Role-Based Access** - Admin and receptionist authentication for sensitive operations
+- **Data Security** - Encrypted storage using Fernet symmetric encryption
+- **Responsive Design** - Clean web interface that works on desktop and mobile
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-### Backend
-| Technology | Purpose |
-|------------|---------|
-| Python 3.12 | Core programming language |
-| Flask | Web framework for REST API |
-| MongoDB Atlas | Cloud database for storing appointments |
-| PyMongo | MongoDB driver for Python |
-| Fernet (cryptography) | Symmetric encryption for data security |
+**Backend:**
+- Python 3.10+ with Flask web framework
+- MongoDB Atlas for cloud database storage
+- Fernet encryption for secure data handling
+- Google Translate API for multilingual support
 
-### Frontend
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Structure |
-| CSS3 | Styling with modern flexbox/grid |
-| Vanilla JavaScript | Client-side interactivity |
-| Web Speech API | Browser-based voice recognition |
+**Frontend:**
+- HTML5, CSS3, and vanilla JavaScript
+- Web Speech API for voice features
+- No framework dependencies - just standard browser APIs
 
-### APIs & Libraries
-| Library | Purpose |
-|---------|---------|
-| gTTS | Google Text-to-Speech |
-| SpeechRecognition | Voice input processing |
-| deep-translator | Google Translate integration |
-| FPDF | PDF report generation |
-| pandas | Data manipulation |
-| tabulate | Table formatting for CLI |
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 Medical-Chatbot/
-├── app.py                 # Flask web server & API endpoints
-├── chatbot.py             # Core chatbot logic & database operations
-├── requirements.txt       # Python dependencies
-├── .env.example           # Environment variables template
-├── .gitignore
-└── chatbot-frontend/
-    ├── index.html         # Web interface
-    ├── css/
-    │   └── style.css      # Styling
-    ├── js/
-    │   └── script.js      # Frontend logic
-    └── static/
-        └── audio/         # TTS audio files (generated)
+├── backend/                   # Backend modules (organized and reusable)
+│   ├── config.py             # Configuration management
+│   ├── models/               # Business logic
+│   │   └── appointment.py
+│   ├── services/             # Core services
+│   │   ├── database.py
+│   │   ├── encryption.py
+│   │   └── translation.py
+│   └── utils/                # Helper functions
+│       ├── auth.py
+│       └── validation.py
+├── chatbot-frontend/         # Web interface
+│   ├── index.html
+│   ├── css/
+│   └── js/
+├── app.py                    # Flask application entry point
+├── requirements.txt          # Python dependencies
+├── .env.example              # Environment variables template
+└── README.md
 ```
 
-## 🚀 Getting Started
+## Setup Instructions
 
-### Prerequisites
-- Python 3.10 or higher
-- MongoDB Atlas account (free tier works)
-- Microphone (for voice features)
+### 1. Clone the Repository
 
-### Installation
+```bash
+git clone https://github.com/Ronak-IIITD/Medical-Chatbot.git
+cd Medical-Chatbot
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Ronak-IIITD/Medical-Chatbot.git
-   cd Medical-Chatbot
-   ```
+### 2. Create Virtual Environment
 
-2. **Create virtual environment**
-   ```bash
-   python -m venv venv
-   
-   # Windows
-   venv\Scripts\activate
-   
-   # macOS/Linux
-   source venv/bin/activate
-   ```
+```bash
+python -m venv venv
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+# On Windows:
+venv\Scripts\activate
 
-4. **Set up environment variables**
-   ```bash
-   # Copy the example file
-   cp .env.example .env
-   
-   # Edit .env with your credentials
-   # - Add your MongoDB connection string
-   # - Generate and add Fernet encryption key
-   # - Set Flask secret key
-   ```
+# On macOS/Linux:
+source venv/bin/activate
+```
 
-5. **Run the application**
-   
-   For Web Interface:
-   ```bash
-   python app.py
-   ```
-   Then open `http://localhost:5000` in your browser
-   
-   For CLI Interface:
-   ```bash
-   python chatbot.py
-   ```
+### 3. Install Dependencies
 
-## 💡 Usage
+```bash
+pip install -r requirements.txt
+```
 
-### As a Visitor
-- Book new appointments
-- Cancel existing appointments
-- Reschedule appointments
-- Get appointment details
+### 4. Configure Environment Variables
 
-### As Staff (Admin/Receptionist)
-- View all appointments
-- Search by name, phone, or date
-- Export data (PDF, JSON, CSV)
-- Delete records
-- Backup appointment data
+```bash
+# Copy the example file
+cp .env.example .env
 
-### Voice Commands
-Click the microphone icon to speak your request in any supported language!
+# Edit .env and add your settings:
+# - MongoDB connection string from MongoDB Atlas
+# - Generate encryption key (see below)
+# - Set Flask secret key
+```
 
-## 🔐 Security Features
+To generate a new encryption key:
+```bash
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
 
-- **Encrypted Storage** - All appointment data is encrypted before storing in MongoDB
-- **Role-Based Access Control** - Different permissions for Admin vs Receptionist
-- **Input Validation** - Phone, email, and date format validation
-- **Secure Sessions** - Flask session management for web interface
+### 5. Set Up MongoDB
 
-## 👥 Team
+1. Create a free account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+2. Create a new cluster
+3. Get your connection string and add it to `.env`
+4. Make sure to whitelist your IP address in MongoDB Atlas
 
-Developed as a group project at IIIT Delhi.
+### 6. Run the Application
 
-## 📄 License
+```bash
+python app.py
+```
 
-This project is for educational purposes.
+The application will start on `http://localhost:5000`
+
+## Usage
+
+### For Visitors
+- **Book appointment** - Type "book" and follow the prompts
+- **Use voice** - Click the microphone icon to speak your request
+- **Change language** - Select your preferred language from the dropdown
+
+### For Staff (Admin/Receptionist)
+- **View all appointments** - Type "show" and authenticate with employee ID
+- **Search appointments** - Type "search" to find specific bookings
+- **Export data** - Available in JSON, CSV, or PDF formats
+
+### Default Staff Credentials
+- Admin ID: `admin123`
+- Receptionist ID: `reception2025`
+
+**Note:** Change these in your `.env` file for production use.
+
+## Security Considerations
+
+- All appointment data is encrypted before storing in the database
+- Credentials are managed through environment variables (never hardcoded)
+- Session management with secure cookies
+- Input validation for all user data
+
+**Important:** This is a learning project. For production use, additional security measures would be needed (HTTPS, rate limiting, proper authentication system, etc.).
+
+## Learning Objectives
+
+This project helped me learn:
+- Building RESTful APIs with Flask
+- Working with MongoDB and NoSQL databases
+- Implementing encryption for sensitive data
+- Creating multilingual applications
+- Organizing code into modular, maintainable structure
+- Handling state management in web applications
+
+## Future Improvements
+
+- [ ] Add email/SMS notifications for appointments
+- [ ] Implement proper user authentication (JWT tokens)
+- [ ] Add unit and integration tests
+- [ ] Set up CI/CD pipeline
+- [ ] Deploy to cloud platform (Heroku/Railway/Render)
+- [ ] Add appointment reminders
+- [ ] Create analytics dashboard for admins
+
+## Known Limitations
+
+- Voice recognition requires modern browser (Chrome/Edge recommended)
+- Translation quality depends on Google Translate API
+- No persistent sessions across server restarts
+- Limited to single-instance deployment (no load balancing)
+
+## Contributing
+
+This is a personal learning project, but suggestions and feedback are welcome! Feel free to open an issue if you find bugs or have ideas for improvements.
+
+## License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- Built as a project for IIIT Delhi
+- Uses various open-source libraries (see requirements.txt)
+- Inspired by real-world reception management needs
 
 ---
 
-*Built with ❤️ at IIIT Delhi*
+**Made by a sophomore CS student learning full-stack development**

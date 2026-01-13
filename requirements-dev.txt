@@ -1,0 +1,19 @@
+# Development dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+pytest>=7.4.0
+pytest-flask>=1.2.0
+pytest-cov>=4.1.0
+
+# Code quality
+pylint>=2.17.0
+flake8>=6.0.0
+black>=23.3.0
+isort>=5.12.0
+
+# Security scanning
+bandit>=1.7.5
+
+# Documentation
+sphinx>=7.0.0
