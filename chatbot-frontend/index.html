@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIITD Reception Chatbot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section class="landing-hero">
+        <div class="hero-badge">IIIT Delhi Reception</div>
+        <div class="hero-illustration">🤖</div>
+        <h1>Welcome to the Smart Reception</h1>
+        <p>
+            Experience seamless, multilingual appointment management and instant assistance.<br>
+            Book, reschedule, or get information in your preferred language.
+        </p>
+    </section>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Reception Chatbot</h2>
+            <div class="language-selector">
+                <label for="lang-select">Language:</label>
+                <select id="lang-select">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+        </div>
+        <div class="chat-box" id="chat-box">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="chat-input">
+            <button id="tts-toggle-button" title="Toggle Speech Output">🔊</button> <!-- Add TTS toggle button -->
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <span></span><span></span><span></span>
+            </div>
+            <input type="text" id="user-input" placeholder="Type your message here...">
+            <button id="mic-button" title="Use Voice Input">🎤</button> <!-- Add mic button -->
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
